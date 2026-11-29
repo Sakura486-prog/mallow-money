@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mallow Money — Budget · Plan the month before you spend it</title>
+<meta name="description" content="Mallow Money budget plan: monthly income, per-category budgets, savings and buffer. Unassigned money is shown live.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="demo-banner">ILLUSTRATIVE DEMO DATA · NOT REAL BANK RECORDS</div>
+<div class="storage-warning" id="storage-warning" role="alert"></div>
+<header class="topbrand"><span class="brand">Mallow Money</span><span class="mode-pill">Local only · Offline</span></header>
+<div class="layout">
+<aside class="sidenav">
+  <div class="brand">Mallow Money<small>Offline household budget workbench — every number is editable, data stays on this device.</small></div>
+  <nav>
+    <a href="../index.html" data-nav="dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Dashboard</a>
+    <a href="index.html" data-nav="budget"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budget</a>
+    <a href="../transactions/index.html" data-nav="transactions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Transactions</a>
+    <a href="../household/index.html" data-nav="household"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Household</a>
+    <a href="../insights/index.html" data-nav="insights"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Insights</a>
+    <a href="../settings/index.html" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.06-.4.1-.8.1-1.2z"/></svg>Settings</a>
+  </nav>
+  <div class="foot">A calmer way to manage household money.<br><span id="persist-note"></span></div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <h1>Budget</h1>
+    <div class="controls">
+      <button type="button" class="btn-ghost" id="prev-month">‹ Prev</button>
+      <input type="month" id="month-picker" aria-label="Month" style="width:170px">
+      <button type="button" class="btn-ghost" id="next-month">Next ›</button>
+      <span class="mode-pill">Local only · Offline</span>
+    </div>
+  </div>
+  <div class="content">
+    <p class="muted" style="margin-top:0"><strong id="month-title"></strong> — plan the month before you spend it. Every dollar gets a job; whatever is left shows as <strong>Unassigned</strong> below.</p>
+    <div id="unassigned-box" class="card" style="border-left:6px solid #194F40"></div>
+    <div class="grid-2">
+      <section class="card">
+        <h2>Monthly plan</h2>
+        <form id="plan-form">
+          <div class="field"><label for="income-plan">Planned income ($)</label><input id="income-plan" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <h3>Per-category budgets ($)</h3>
+          <div id="category-fields"></div>
+          <div class="field"><label for="new-category">Add a category</label>
+            <div style="display:flex;gap:8px"><input id="new-category" type="text" placeholder="e.g. Pets" maxlength="40"><button type="button" class="btn-secondary" id="add-category">Add</button></div></div>
+          <div class="form-row">
+            <div class="field"><label for="savings-plan">Savings plan ($)</label><input id="savings-plan" type="number" min="0" step="0.01" inputmode="decimal"></div>
+            <div class="field"><label for="buffer">Buffer / cushion ($)</label><input id="buffer" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          </div>
+          <p class="small muted">Planned expenses below is always the sum of the category amounts above — it is computed, never typed. Unassigned = Planned income − Planned expenses − Savings plan − Buffer.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="submit" class="btn">Save plan</button>
+            <button type="button" class="btn-secondary" id="copy-prev">Copy previous month</button>
+            <button type="button" class="btn-danger" id="reset-plan">Reset plan</button>
+          </div>
+        </form>
+      </section>
+      <section class="card">
+        <h2>Plan vs. actual</h2>
+        <p class="small muted">What you planned vs. what you actually spent so far this month. Over budget is red — act on it, don't just look at it.</p>
+        <div id="plan-vs-actual"></div>
+        <h3 style="margin-top:18px">How the plan adds up</h3>
+        <div id="plan-math"></div>
+      </section>
+    </div>
+  </div>
+</main>
+</div>
+<nav class="bottomnav" aria-label="Main navigation">
+  <a href="../index.html" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Dashboard</a>
+  <a href="index.html" data-nav="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budget</a>
+  <a href="../transactions/index.html" data-nav="transactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Transactions</a>
+  <a href="../household/index.html" data-nav="household"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Household</a>
+  <a href="../insights/index.html" data-nav="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Insights</a>
+  <a href="../settings/index.html" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Settings</a>
+  <a href="../transactions/index.html?new=1" class="quick-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>记一笔</a>
+</nav>
+<script src="../storage.js"></script>
+<script src="../sample-data.js"></script>
+<script src="../calculations.js"></script>
+<script src="../charts.js"></script>
+<script src="../transactions.js"></script>
+<script src="../budgets.js"></script>
+<script src="../bills.js"></script>
+<script src="../goals.js"></script>
+<script src="../app.js"></script>
+<script src="../page-budget.js"></script>
+</body>
+</html>

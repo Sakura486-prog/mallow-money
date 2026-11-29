@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mallow Money — Settings · Backup, restore, and start fresh</title>
+<meta name="description" content="Mallow Money settings: export a JSON backup, import a backup, load example data, or start fresh. Your data never leaves this device unless you download it.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="demo-banner">ILLUSTRATIVE DEMO DATA · NOT REAL BANK RECORDS</div>
+<div class="storage-warning" id="storage-warning" role="alert"></div>
+<header class="topbrand"><span class="brand">Mallow Money</span><span class="mode-pill">Local only · Offline</span></header>
+<div class="layout">
+<aside class="sidenav">
+  <div class="brand">Mallow Money<small>Offline household budget workbench — every number is editable, data stays on this device.</small></div>
+  <nav>
+    <a href="../index.html" data-nav="dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Dashboard</a>
+    <a href="../budget/index.html" data-nav="budget"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budget</a>
+    <a href="../transactions/index.html" data-nav="transactions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Transactions</a>
+    <a href="../household/index.html" data-nav="household"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Household</a>
+    <a href="../insights/index.html" data-nav="insights"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Insights</a>
+    <a href="index.html" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.06-.4.1-.8.1-1.2z"/></svg>Settings</a>
+  </nav>
+  <div class="foot">A calmer way to manage household money.<br><span id="persist-note"></span></div>
+</aside>
+<main class="main">
+  <div class="topbar"><h1>Settings</h1><div class="controls"><span class="mode-pill">Local only · Offline</span></div></div>
+  <div class="content">
+    <p class="muted" style="margin-top:0">Your data lives only in this browser, on this device. Nothing is uploaded anywhere. Use the backup below before clearing anything.</p>
+    <section class="card">
+      <h2>Your data</h2>
+      <div id="data-summary"></div>
+      <p class="small muted" id="storage-status"></p>
+    </section>
+    <section class="card">
+      <h2>Backup &amp; restore</h2>
+      <p><strong>Export backup</strong> downloads everything — transactions, budgets, bills, goals and contributions — as one JSON file you can keep or move to another browser.</p>
+      <p><button type="button" class="btn" id="export-backup">Export backup (JSON)</button></p>
+      <p><strong>Import backup</strong> replaces your current data with the file you choose. The file is checked first: if it is not a valid Mallow Money backup (wrong format, missing tables, bad amounts), <strong>nothing is overwritten</strong> and you will see exactly what was wrong.</p>
+      <p><label for="import-file" class="btn btn-secondary" style="cursor:pointer">Choose a backup file…</label>
+      <input type="file" id="import-file" accept=".json,application/json" style="display:none"></p>
+      <p class="small muted" id="import-result"></p>
+    </section>
+    <section class="card">
+      <h2>Example data &amp; fresh start</h2>
+      <p><strong>Load example data</strong> replaces your current data with the November 2026 Example Household (income $5,800, spending $3,247.99, savings $500). Useful for trying the app or starting over with a demo.</p>
+      <p><button type="button" class="btn-secondary" id="load-example">Load example data</button></p>
+      <p><strong>Start fresh</strong> clears all transactions, budgets, bills, goals and contributions and leaves the standard categories with an empty November 2026. Your categories stay; your numbers go.</p>
+      <p><button type="button" class="btn-secondary" id="start-fresh">Start fresh</button></p>
+      <p><strong>Reset app</strong> removes everything Mallow Money stored in this browser, including the example data, and reloads the app as if it were opened for the first time.</p>
+      <p><button type="button" class="btn-danger" id="reset-app">Reset app</button></p>
+    </section>
+    <section class="card">
+      <h2>About Mallow Money</h2>
+      <p class="small">Mallow Money is an offline household finance workbench. It tracks spending, budgets, bills and savings goals. It does not connect to any bank, does not sync, does not pay bills automatically, and offers no AI financial advice. All charts are computed from the numbers you entered. Demo data shown in this copy is illustrative only — not real bank records.</p>
+      <p class="small muted">Version 1 · Data format schemaVersion 1 · Storage key “mallowmoney.v1” (browser local storage).</p>
+    </section>
+  </div>
+</main>
+</div>
+<nav class="bottomnav" aria-label="Main navigation">
+  <a href="../index.html" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Dashboard</a>
+  <a href="../budget/index.html" data-nav="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budget</a>
+  <a href="../transactions/index.html" data-nav="transactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Transactions</a>
+  <a href="../household/index.html" data-nav="household"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Household</a>
+  <a href="../insights/index.html" data-nav="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Insights</a>
+  <a href="index.html" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Settings</a>
+  <a href="../transactions/index.html?new=1" class="quick-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>记一笔</a>
+</nav>
+<script src="../storage.js"></script>
+<script src="../sample-data.js"></script>
+<script src="../calculations.js"></script>
+<script src="../charts.js"></script>
+<script src="../transactions.js"></script>
+<script src="../budgets.js"></script>
+<script src="../bills.js"></script>
+<script src="../goals.js"></script>
+<script src="../app.js"></script>
+<script src="../page-settings.js"></script>
+</body>
+</html>

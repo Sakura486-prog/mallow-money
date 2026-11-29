@@ -1,0 +1,156 @@
+/* Mallow Money — warm, quiet, trustworthy. System fonts only, no remote assets. */
+:root{
+  --bg:#F3F1EA; --card:#FFFEFB; --primary:#194F40; --primary-soft:#E4EDE8;
+  --accent:#D38C6A; --gold:#D5A94F; --red:#B55349; --ink:#26312C; --muted:#69746D;
+  --border:#DCDDD5; --radius:14px;
+  --shadow:0 1px 3px rgba(38,49,44,.08),0 4px 14px rgba(38,49,44,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--primary);line-height:1.25;margin:0 0 .5em}
+h1{font-size:1.7rem} h2{font-size:1.25rem} h3{font-size:1.05rem}
+p{margin:.35em 0 .8em}
+a{color:var(--primary)}
+.num,.money,td.amount{font-variant-numeric:tabular-nums}
+.money{font-weight:650}
+.muted{color:var(--muted)} .small{font-size:.85rem} .red{color:var(--red)} .gold{color:#8a6d1f}
+.over{color:var(--red);font-weight:700}
+.demo-banner{background:#FFF6D8;border-bottom:1px solid #E8D9A0;color:#6b5a1e;
+  text-align:center;font-size:.82rem;font-weight:650;letter-spacing:.04em;padding:7px 12px}
+.storage-warning{display:none;background:#FBE9E7;border-bottom:1px solid #E8B4AE;color:#7a2e26;
+  padding:9px 14px;font-size:.9rem;text-align:center}
+.storage-warning.show{display:block}
+.layout{display:flex;min-height:100vh}
+.sidenav{width:220px;flex:0 0 220px;background:var(--primary);color:#EAF2ED;padding:22px 14px;
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font-family:Georgia,serif;font-size:1.45rem;font-weight:700;color:#fff;padding:2px 10px 4px}
+.brand small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:.72rem;font-weight:400;color:#BFD4C8;letter-spacing:.05em;margin-top:2px}
+.sidenav nav{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+.sidenav a{display:flex;gap:10px;align-items:center;color:#D7E4DC;text-decoration:none;
+  padding:10px 12px;border-radius:10px;font-size:.95rem}
+.sidenav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.sidenav a.active{background:#fff;color:var(--primary);font-weight:700}
+.sidenav a svg{flex:0 0 18px}
+.sidenav .foot{margin-top:auto;font-size:.75rem;color:#9DB8AB;padding:10px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 28px 4px}
+.topbar h1{margin:0;flex:1}
+.topbar .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mode-pill{background:var(--primary-soft);color:var(--primary);border:1px solid #CBDAD2;
+  border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:650}
+.content{max-width:1150px;width:100%;margin:0 auto;padding:18px 28px 90px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px 20px;margin-bottom:18px}
+.grid-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px 18px}
+.kpi .label{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .value{font-size:1.65rem;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:.83rem;color:var(--muted)}
+.kpi.good .value{color:var(--primary)} .kpi.warn .value{color:#8a6d1f} .kpi.bad .value{color:var(--red)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-2 .card{margin-bottom:0}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--primary);
+  background:var(--primary);color:#fff;font:inherit;font-size:.95rem;font-weight:650;
+  cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(1.08)}
+.btn-secondary{background:var(--card);color:var(--primary)}
+.btn-accent{background:var(--accent);border-color:var(--accent)}
+.btn-danger{background:var(--card);color:var(--red);border-color:var(--red)}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #C9CCC2;
+  border-radius:9px;padding:9px 11px;min-height:44px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);outline-offset:1px}
+label{display:block;font-size:.88rem;font-weight:650;margin:0 0 5px}
+.field{margin-bottom:12px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{text-align:left;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;
+  padding:8px 8px;border-bottom:2px solid var(--border)}
+td{padding:10px 8px;border-bottom:1px solid #EDEEE8;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.amount,th.amount{text-align:right;white-space:nowrap}
+.progress{height:10px;background:#ECEEE6;border-radius:99px;overflow:hidden;min-width:90px}
+.progress>i{display:block;height:100%;background:var(--primary);border-radius:99px}
+.progress.over>i{background:var(--red)} .progress.warn>i{background:var(--gold)}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:700}
+.badge.green{background:var(--primary-soft);color:var(--primary)}
+.badge.gold{background:#FBF3D9;color:#7a5c14}
+.badge.red{background:#FBE9E7;color:var(--red)}
+.badge.grey{background:#ECEEE6;color:var(--muted)}
+.list-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #EDEEE8}
+.list-row:last-child{border-bottom:none}
+.empty{color:var(--muted);padding:14px 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;
+  padding:11px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:60;font-size:.95rem;
+  max-width:90vw;text-align:center}
+.chart-wrap{overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.toolbar .field{margin-bottom:0;flex:1;min-width:140px}
+.toolbar .field.narrow{flex:0 0 180px}
+.btn-large{min-height:52px;padding:12px 24px;font-size:1.05rem}
+/* Unassigned hero (Budget page): the single most prominent number on the page. */
+.unassigned-hero{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.unassigned-hero .ua-label{font-family:Georgia,serif;font-size:1.3rem;font-weight:700;color:var(--primary)}
+.unassigned-hero .ua-value{font-size:2.6rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+/* Dashboard cover fit (1280x800): compact spacing so KPIs + budget progress +
+   upcoming bills + trend chart all sit above the fold. Scoped to the dashboard. */
+.dash .demo-banner{padding:2px 12px}
+.dash .topbar{padding:4px 28px 2px}
+.dash .topbar h1{font-size:1.5rem}
+.dash .content{padding:6px 28px 8px}
+.dash .content>p.muted{margin-bottom:2px}
+.dash .grid-kpi{gap:12px;margin-bottom:4px}
+.dash .kpi{padding:6px 16px}
+.dash .kpi .value{font-size:1.2rem}
+.dash .grid-2{gap:8px}
+.dash .card{padding:14px 18px}
+.dash .card h2{margin-bottom:.2em}
+.dash .card h2 + p{margin-bottom:.2em}
+.dash .btn:not(.btn-large){min-height:38px}
+.dash .list-row{padding:4px 0;line-height:1.3}
+.dash .legend{margin-top:4px}
+.bottomnav a.quick-add{color:var(--primary);font-weight:700;background:var(--primary-soft)}
+.topbrand,.bottomnav{display:none}
+.txn-cards{display:none}
+@media (max-width:900px){
+  .grid-kpi{grid-template-columns:1fr 1fr}
+  .grid-2{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .layout{display:block}
+  .sidenav{display:none}
+  .topbrand{display:flex;align-items:center;justify-content:space-between;background:var(--primary);
+    color:#fff;padding:12px 16px;position:sticky;top:0;z-index:40}
+  .topbrand .brand{padding:0;font-size:1.25rem}
+  .topbrand .mode-pill{background:rgba(255,255,255,.15);color:#fff;border-color:transparent}
+  .content{padding:14px 14px 110px}
+  .topbar{padding:14px 14px 2px}
+  .topbar h1{font-size:1.4rem}
+  .topbar .mode-pill{display:none} /* topbrand already shows the pill on mobile */
+  .form-row,.form-row-3{grid-template-columns:1fr}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);
+    border-top:1px solid var(--border);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+  .bottomnav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:.68rem;
+    padding:6px 2px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .bottomnav a.active{color:var(--primary);font-weight:700}
+  .bottomnav svg{width:20px;height:20px}
+  table.txn-table{display:none}
+  .txn-cards{display:block}
+  .txn-card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .txn-card .row1{display:flex;justify-content:space-between;gap:10px;font-weight:650}
+  .txn-card .row2{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.85rem;margin-top:4px}
+  .txn-card .row3{display:flex;gap:8px;margin-top:9px}
+  .txn-card .row3 button{min-height:40px;padding:6px 12px;font-size:.88rem}
+  .kpi .value{font-size:1.4rem}
+}

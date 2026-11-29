@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mallow Money — Transactions · Every dollar in and out</title>
+<meta name="description" content="Mallow Money transactions: add, edit, delete, search and filter every income and expense. Changes update the Dashboard, Budget and Insights.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="demo-banner">ILLUSTRATIVE DEMO DATA · NOT REAL BANK RECORDS</div>
+<div class="storage-warning" id="storage-warning" role="alert"></div>
+<header class="topbrand"><span class="brand">Mallow Money</span><span class="mode-pill">Local only · Offline</span></header>
+<div class="layout">
+<aside class="sidenav">
+  <div class="brand">Mallow Money<small>Offline household budget workbench — every number is editable, data stays on this device.</small></div>
+  <nav>
+    <a href="../index.html" data-nav="dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Dashboard</a>
+    <a href="../budget/index.html" data-nav="budget"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budget</a>
+    <a href="index.html" data-nav="transactions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Transactions</a>
+    <a href="../household/index.html" data-nav="household"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Household</a>
+    <a href="../insights/index.html" data-nav="insights"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Insights</a>
+    <a href="../settings/index.html" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.06-.4.1-.8.1-1.2z"/></svg>Settings</a>
+  </nav>
+  <div class="foot">A calmer way to manage household money.<br><span id="persist-note"></span></div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <h1>Transactions</h1>
+    <div class="controls">
+      <button type="button" class="btn-ghost" id="prev-month">‹ Prev</button>
+      <input type="month" id="month-picker" aria-label="Month" style="width:170px">
+      <button type="button" class="btn-ghost" id="next-month">Next ›</button>
+      <span class="mode-pill">Local only · Offline</span>
+    </div>
+  </div>
+  <div class="content">
+    <p class="muted" style="margin-top:0"><strong id="month-title"></strong> — every dollar in and out. Saving here updates the Dashboard, Budget and Insights immediately.</p>
+    <section class="card" id="form-card">
+      <h2 id="form-title">Add a transaction</h2>
+      <form id="txn-form">
+        <input type="hidden" id="txn-id">
+        <div class="form-row-3">
+          <div class="field"><label for="txn-type">Type</label><select id="txn-type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+          <div class="field"><label for="txn-amount">Amount ($)</label><input id="txn-amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="0.00"></div>
+          <div class="field"><label for="txn-date">Date</label><input id="txn-date" type="date" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="txn-desc">Description</label><input id="txn-desc" type="text" maxlength="120" required placeholder="e.g. Weekly groceries"></div>
+          <div class="field"><label for="txn-category">Category</label><select id="txn-category"></select></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn" id="txn-submit">Save transaction</button>
+          <button type="button" class="btn-secondary" id="txn-cancel" style="display:none">Cancel edit</button>
+        </div>
+        <p class="small muted" id="txn-note">Bill payments are recorded from the Household page, so a bill is never paid twice in one month.</p>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Find transactions</h2>
+      <div class="toolbar">
+        <div class="field"><label for="f-search">Search description</label><input id="f-search" type="search" placeholder="Search…"></div>
+        <div class="field narrow"><label for="f-category">Category</label><select id="f-category"><option value="">All categories</option></select></div>
+        <div class="field narrow"><label for="f-type">Type</label><select id="f-type"><option value="">Income &amp; expense</option><option value="income">Income</option><option value="expense">Expense</option></select></div>
+        <div class="field narrow"><label for="f-sort">Sort by date</label><select id="f-sort"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></div>
+        <button type="button" class="btn-secondary" id="export-csv">Export CSV</button>
+      </div>
+      <p class="small"><strong id="txn-count"></strong> · <span id="txn-totals"></span></p>
+      <table class="txn-table">
+        <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th class="amount">Amount</th><th></th></tr></thead>
+        <tbody id="txn-rows"></tbody>
+      </table>
+      <div class="txn-cards" id="txn-cards"></div>
+      <p class="empty" id="txn-empty" style="display:none">No transactions match these filters.</p>
+    </section>
+  </div>
+</main>
+</div>
+<nav class="bottomnav" aria-label="Main navigation">
+  <a href="../index.html" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Dashboard</a>
+  <a href="../budget/index.html" data-nav="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budget</a>
+  <a href="index.html" data-nav="transactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Transactions</a>
+  <a href="../household/index.html" data-nav="household"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Household</a>
+  <a href="../insights/index.html" data-nav="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Insights</a>
+  <a href="../settings/index.html" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Settings</a>
+  <a href="../transactions/index.html?new=1" class="quick-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>记一笔</a>
+</nav>
+<script src="../storage.js"></script>
+<script src="../sample-data.js"></script>
+<script src="../calculations.js"></script>
+<script src="../charts.js"></script>
+<script src="../transactions.js"></script>
+<script src="../budgets.js"></script>
+<script src="../bills.js"></script>
+<script src="../goals.js"></script>
+<script src="../app.js"></script>
+<script src="../page-transactions.js"></script>
+</body>
+</html>
