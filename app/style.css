@@ -40,6 +40,7 @@ a{color:var(--primary)}
 .topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 28px 4px}
 .topbar h1{margin:0;flex:1}
 .topbar .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#month-picker{width:170px}
 .mode-pill{background:var(--primary-soft);color:var(--primary);border:1px solid #CBDAD2;
   border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:650}
 .content{max-width:1150px;width:100%;margin:0 auto;padding:18px 28px 90px}
@@ -137,6 +138,11 @@ td.amount,th.amount{text-align:right;white-space:nowrap}
   .topbar{padding:14px 14px 2px}
   .topbar h1{font-size:1.4rem}
   .topbar .mode-pill{display:none} /* topbrand already shows the pill on mobile */
+  /* Month navigation stays on one line on narrow screens: the picker shrinks
+     and the three controls never wrap, so Next is not pushed to a second row. */
+  .topbar .controls{flex-wrap:nowrap}
+  .topbar .controls .btn-ghost{padding:9px 11px}
+  #month-picker{width:148px;min-width:0}
   .form-row,.form-row-3{grid-template-columns:1fr}
   .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);
     border-top:1px solid var(--border);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}

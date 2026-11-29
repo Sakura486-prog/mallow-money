@@ -44,15 +44,50 @@
         typeof t.amountCents !== "number" || t.amountCents <= 0 ||
         !/^\d{4}-\d{2}-\d{2}$/.test(t.date || ""))
         return "Invalid transaction at position " + (j + 1) + " (needs type, positive amountCents, date YYYY-MM-DD).";
+      if (t.categoryId !== undefined && typeof t.categoryId !== "string")
+        return "Invalid transaction at position " + (j + 1) + " (categoryId must be text).";
     }
     for (var k = 0; k < obj.budgets.length; k++) {
       var b = obj.budgets[k];
       if (!b || !/^\d{4}-\d{2}$/.test(b.month || "") || typeof b.incomePlanCents !== "number")
         return "Invalid budget plan at position " + (k + 1) + ".";
+      if ((b.savingsPlanCents !== undefined && (typeof b.savingsPlanCents !== "number" || b.savingsPlanCents < 0)) ||
+        (b.bufferCents !== undefined && (typeof b.bufferCents !== "number" || b.bufferCents < 0)))
+        return "Invalid budget plan at position " + (k + 1) + " (savings/buffer must be 0 or more).";
+      var alloc = b.categoryAllocations || {};
+      if (typeof alloc !== "object") return "Invalid budget plan at position " + (k + 1) + ".";
+      for (var ak in alloc) {
+        if (typeof alloc[ak] !== "number" || alloc[ak] < 0)
+          return "Invalid budget plan at position " + (k + 1) + " (category amounts must be 0 or more).";
+      }
     }
     for (var g = 0; g < obj.goals.length; g++) {
-      if (!obj.goals[g] || typeof obj.goals[g].targetCents !== "number" || obj.goals[g].targetCents <= 0)
+      if (!obj.goals[g] || typeof obj.goals[g].targetCents !== "number" || obj.goals[g].targetCents <= 0 ||
+        (obj.goals[g].startingCents !== undefined && (typeof obj.goals[g].startingCents !== "number" || obj.goals[g].startingCents < 0)))
         return "Invalid savings goal at position " + (g + 1) + ".";
+    }
+    for (var c = 0; c < obj.categories.length; c++) {
+      var cat = obj.categories[c];
+      if (!cat || typeof cat.id !== "string" || !cat.id || typeof cat.name !== "string" || !cat.name ||
+        (cat.kind !== "income" && cat.kind !== "expense"))
+        return "Invalid category at position " + (c + 1) + " (needs id, name, kind income/expense).";
+    }
+    var goalIds = {};
+    for (var gi = 0; gi < obj.goals.length; gi++) goalIds[obj.goals[gi].id] = true;
+    for (var bl = 0; bl < obj.bills.length; bl++) {
+      var bill = obj.bills[bl];
+      if (!bill || typeof bill.name !== "string" || !bill.name.trim() ||
+        typeof bill.amountCents !== "number" || bill.amountCents <= 0 ||
+        typeof bill.dueDay !== "number" || bill.dueDay < 1 || bill.dueDay > 31 ||
+        (bill.categoryId !== undefined && typeof bill.categoryId !== "string"))
+        return "Invalid bill at position " + (bl + 1) + " (needs name, positive amountCents, dueDay 1–31).";
+    }
+    for (var n = 0; n < obj.contributions.length; n++) {
+      var con = obj.contributions[n];
+      if (!con || !goalIds[con.goalId] ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(con.date || "") ||
+        typeof con.amountCents !== "number" || con.amountCents <= 0)
+        return "Invalid savings contribution at position " + (n + 1) + " (needs a goal in this file, date YYYY-MM-DD, positive amountCents).";
     }
     return null;
   }

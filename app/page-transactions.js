@@ -94,7 +94,7 @@
     rows.forEach(function (t) { if (t.type === "income") inc += t.amountCents; else exp += t.amountCents; });
     document.getElementById("txn-count").textContent = rows.length + " transaction" + (rows.length === 1 ? "" : "s");
     document.getElementById("txn-totals").textContent =
-      "Income " + M.app.fmt(inc) + " · Spent " + M.app.fmt(exp) + " · Net " + M.app.fmt(inc - exp);
+      "Income " + M.app.fmt(inc) + " · Spent " + M.app.fmt(exp) + " · Net before savings " + M.app.fmt(inc - exp);
     document.getElementById("txn-empty").style.display = rows.length ? "none" : "block";
     document.getElementById("txn-rows").innerHTML = rows.map(function (t) {
       return "<tr><td>" + t.date + "</td><td><strong>" + M.app.esc(t.description) + "</strong>" +
